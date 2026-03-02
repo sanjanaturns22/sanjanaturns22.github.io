@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>itz disco time 🎉</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fef5f9 0%, #ffe8f0 50%, #ffd9e8 100%);
+            color: #2c2c2c;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 640px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(220, 50, 150, 0.15), 0 0 40px rgba(255, 100, 200, 0.08);
+            overflow: hidden;
+            border: 1px solid rgba(255, 182, 217, 0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff85c0 50%, #ffb6d9 100%);
+            padding: 50px 30px 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8em;
+            margin-bottom: 8px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 1em;
+            opacity: 0.98;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content {
+            padding: 50px 35px;
+            min-height: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Fade animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section.hidden {
+            animation: fadeOut 0.6s ease-out;
+        }
+
+        /* Countdown Section */
+        .countdown-display {
+            font-size: 3.2em;
+            font-weight: 700;
+            color: #ff69b4;
+            margin: 30px 0;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 8px;
+            text-shadow: 0 0 25px rgba(255, 105, 180, 0.4);
+            filter: drop-shadow(0 4px 15px rgba(255, 105, 180, 0.3));
+        }
+
+        .countdown-item {
+            display: inline-block;
+            margin: 0 12px;
+        }
+
+        .countdown-value {
+            font-size: 2.8em;
+            color: #ff69b4;
+            display: block;
+            font-weight: 800;
+            text-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
+        }
+
+        .countdown-label {
+            font-size: 0.75em;
+            color: #dc3a7f;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            margin-top: 3px;
+        }
+
+        .begin-btn {
+            padding: 16px 45px;
+            font-size: 1.6em;
+            background: linear-gradient(135deg, #ff69b4 0%, #ff85c0 100%);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            color: white;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.35), 0 0 0 0 rgba(255, 105, 180, 0.2);
+            animation: glow 2.5s ease-in-out infinite;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .begin-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(255, 105, 180, 0.5), 0 0 0 0 rgba(255, 105, 180, 0.3);
+        }
+
+        .begin-btn:active {
+            transform: translateY(-1px);
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 8px 25px rgba(255, 105, 180, 0.35), 0 0 0 0 rgba(255, 105, 180, 0.2);
+            }
+            50% {
+                box-shadow: 0 8px 25px rgba(255, 105, 180, 0.5), 0 0 0 8px rgba(255, 105, 180, 0);
+            }
+        }
+
+        /* Simon Says Game Styling */
+        #simonContainer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+
+        #simonContainer h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2em;
+            margin-bottom: 0px;
+        }
+
+        #simonContainer p {
+            font-size: 1.05em;
+            color: #ff69b4;
+            margin-bottom: 0px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Memory Match Game */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 25px 0;
+            padding: 18px;
+            background: linear-gradient(135deg, rgba(255, 182, 217, 0.15) 0%, rgba(255, 192, 224, 0.1) 100%);
+            border-radius: 18px;
+            border: 2px solid rgba(255, 182, 217, 0.25);
+            box-shadow: inset 0 2px 8px rgba(255, 105, 180, 0.08);
+        }
+
+        .memory-card {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ffb6d9 0%, #ffc0e0 100%);
+            border: 2px solid rgba(255, 105, 180, 0.3);
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 2em;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(255, 105, 180, 0.15);
+        }
+
+        .memory-card:hover:not(.matched) {
+            transform: scale(1.08);
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.25);
+            border-color: rgba(255, 105, 180, 0.6);
+            background: linear-gradient(135deg, #ffc6e0 0%, #ffd4e8 100%);
+        }
+
+        .memory-card.flipped {
+            background: white;
+            border: 2px solid #ff69b4;
+            box-shadow: 0 6px 15px rgba(255, 105, 180, 0.2);
+        }
+
+        .memory-card.matched {
+            background: linear-gradient(135deg, #90ee90 0%, #a8f5a8 100%);
+            border-color: #2ecc71;
+            cursor: default;
+            box-shadow: 0 4px 12px rgba(46, 204, 113, 0.2);
+        }
+
+        .memory-score {
+            margin: 15px 0;
+            font-size: 1.15em;
+            color: #ff69b4;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        /* Section Titles */
+        .section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.1em;
+            color: #ff69b4;
+            margin-bottom: 25px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        /* Heart Clicker Game */
+        .heart-game-container {
+            position: relative;
+            width: 100%;
+            height: 420px;
+            background: linear-gradient(135deg, rgba(255, 182, 217, 0.25) 0%, rgba(255, 192, 224, 0.15) 100%);
+            border-radius: 18px;
+            border: 2px solid rgba(255, 182, 217, 0.4);
+            overflow: hidden;
+            margin: 25px 0;
+            box-shadow: inset 0 0 20px rgba(255, 105, 180, 0.08);
+        }
+
+        .falling-heart {
+            position: absolute;
+            font-size: 3em;
+            cursor: pointer;
+            user-select: none;
+            animation: fall linear forwards;
+            filter: drop-shadow(0 2px 8px rgba(255, 100, 200, 0.4));
+            transition: transform 0.1s ease;
+        }
+
+        .falling-heart:hover {
+            filter: drop-shadow(0 4px 12px rgba(255, 100, 200, 0.6));
+            transform: scale(1.15);
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(420px);
+                opacity: 0;
+            }
+        }
+
+        .heart-collected {
+            animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes pop {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.4);
+            }
+            100% {
+                transform: scale(0);
+                opacity: 0;
+            }
+        }
+
+        .hearts-counter {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: linear-gradient(135deg, rgba(255, 105, 180, 0.95), rgba(255, 150, 200, 0.95));
+            padding: 12px 18px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: 700;
+            color: white;
+            backdrop-filter: blur(12px);
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .game-complete-message {
+            background: linear-gradient(135deg, rgba(255, 182, 217, 0.15) 0%, rgba(255, 192, 224, 0.1) 100%);
+            padding: 40px 30px;
+            border-radius: 18px;
+            border: 2px solid rgba(255, 182, 217, 0.2);
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.1);
+            text-align: center;
+        }
+
+        .game-complete-message h3 {
+            font-family: 'Playfair Display', serif;
+            color: #ff69b4;
+            font-size: 1.9em;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .game-complete-message p {
+            color: #555;
+            font-size: 1.1em;
+            margin-bottom: 25px;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* Final Message Section */
+        .final-message {
+            font-size: 1.25em;
+            color: #555;
+            line-height: 2;
+            margin: 30px 0;
+            min-height: 140px;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+        }
+
+        .final-message.typewriter {
+            border-right: 3px solid #ff69b4;
+            padding-right: 12px;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% {
+                border-right-color: #ff69b4;
+            }
+            50%, 100% {
+                border-right-color: transparent;
+            }
+        }
+
+        .floating-heart {
+            position: fixed;
+            font-size: 1.8em;
+            opacity: 0.5;
+            pointer-events: none;
+            animation: float-up 7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            z-index: -1;
+        }
+
+        @keyframes float-up {
+            0% {
+                opacity: 0.7;
+                transform: translateY(0) translateX(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-500px) translateX(120px) scale(0.5);
+            }
+        }
+
+        .final-emoji {
+            font-size: 3.5em;
+            margin: 25px 0;
+            animation: float 3.5s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-25px);
+            }
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 14px 35px;
+            background: linear-gradient(135deg, #ff69b4 0%, #ff85c0 100%);
+            border: none;
+            border-radius: 28px;
+            cursor: pointer;
+            font-size: 1em;
+            color: white;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            margin-top: 20px;
+            font-weight: 600;
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.25);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.35);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Simon Says Buttons */
+        .simon-btn {
+            width: 85px;
+            height: 85px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            border: none;
+            font-weight: 700;
+        }
+
+        .simon-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.2);
+        }
+
+        .simon-btn:active {
+            transform: scale(0.92);
+            box-shadow: inset 0 4px 12px rgba(0,0,0,0.25);
+        }
+
+        .simon-btn.active {
+            transform: scale(0.88);
+            box-shadow: inset 0 6px 15px rgba(0,0,0,0.3);
+        }
+
+        #simonMessage {
+            color: #ff69b4;
+            font-size: 1.05em;
+            font-weight: 600;
+            min-height: 35px;
+            text-align: center;
+            letter-spacing: 0.3px;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 600px) {
+            .header {
+                padding: 40px 25px 35px;
+            }
+
+            .header h1 {
+                font-size: 2.2em;
+            }
+
+            .content {
+                padding: 35px 25px;
+                min-height: 380px;
+            }
+
+            .countdown-display {
+                font-size: 2.5em;
+                letter-spacing: 5px;
+            }
+
+            .countdown-item {
+                margin: 0 8px;
+            }
+
+            .countdown-value {
+                font-size: 2em;
+            }
+
+            .countdown-label {
+                font-size: 0.7em;
+            }
+
+            .begin-btn {
+                padding: 14px 35px;
+                font-size: 1.4em;
+            }
+
+            .section h2 {
+                font-size: 1.8em;
+            }
+
+            .memory-card {
+                width: 70px;
+                height: 70px;
+                font-size: 1.8em;
+            }
+
+            .memory-grid {
+                gap: 10px;
+                padding: 12px;
+            }
+
+            .simon-btn {
+                width: 70px;
+                height: 70px;
+            }
+
+            .heart-game-container {
+                height: 350px;
+            }
+
+            .falling-heart {
+                font-size: 2.5em;
+            }
+
+            .btn {
+                padding: 12px 28px;
+                font-size: 0.95em;
+            }
+
+            .final-emoji {
+                font-size: 3em;
+            }
+
+            .final-message {
+                font-size: 1.1em;
+                line-height: 1.8;
+                min-height: 110px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎉 Gorgeousaurus boutta turn 22 🎉 </h1>
+            <p>Let's celebrate with a few minigames!</p>
+        </div>
+
+        <div class="content">
+            <!-- Section 1: Countdown -->
+            <div id="countdown" class="section active">
+                <h2 style="color: #d946a6; margin-bottom: 20px;">Time Until This Unlocks! ⏰</h2>
+                <div id="countdownContainer">
+                    <div class="countdown-display" id="countdownDisplay">
+                        <div class="countdown-item">
+                            <span class="countdown-value" id="days">0</span>
+                            <div class="countdown-label">Days</div>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-value" id="hours">0</span>
+                            <div class="countdown-label">Hours</div>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-value" id="minutes">0</span>
+                            <div class="countdown-label">Minutes</div>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-value" id="seconds">0</span>
+                            <div class="countdown-label">Seconds</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Simon Says -->
+            <div id="quiz" class="section">
+                <h2>🎮 Simon Says Game!</h2>
+                <div id="simonContainer">
+                    <p>Level: <span id="simonLevel">1</span></p>
+                    <div id="simonButtons" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 30px 0;">
+                        <button id="simonRed" class="simon-btn" style="background: linear-gradient(135deg, #ff6b6b 0%, #ff8787 100%); border: none;" onclick="pressSimonButton('red')"></button>
+                        <button id="simonBlue" class="simon-btn" style="background: linear-gradient(135deg, #4c6ef5 0%, #748ffc 100%); border: none;" onclick="pressSimonButton('blue')"></button>
+                        <button id="simonYellow" class="simon-btn" style="background: linear-gradient(135deg, #ffd43b 0%, #ffec99 100%); border: none;" onclick="pressSimonButton('yellow')"></button>
+                        <button id="simonGreen" class="simon-btn" style="background: linear-gradient(135deg, #51cf66 0%, #8ce99a 100%); border: none;" onclick="pressSimonButton('green')"></button>
+                    </div>
+                    <div id="simonMessage"></div>
+                </div>
+            </div>
+
+            <!-- Section 3: Memory Match -->
+            <div id="memory" class="section">
+                <h2>🧠 Memory Match Game</h2>
+                <div class="memory-score">Matches: <span id="memoryScore">0</span>/8</div>
+                <div class="memory-grid" id="memoryGrid"></div>
+                <button class="btn" onclick="showSection('hearts')">Next: Catch Some Gifts 🎁</button>
+            </div>
+
+            <!-- Section 4: Gift Catcher -->
+            <div id="hearts" class="section">
+                <h2>🎁 Catch Some Gifts!</h2>
+                <div id="heartGameContainer" class="heart-game-container">
+                    <div class="hearts-counter">� <span id="heartCount">0</span>/15</div>
+                </div>
+            </div>
+
+            <!-- Section 5: Final Message -->
+            <div id="final" class="section">
+                <div class="final-emoji">🎂✨💕</div>
+                <h2>A Special Day ❤️</h2>
+                <p id="finalMessage" class="final-message typewriter"></p>
+                <button class="btn" onclick="location.reload()">Start Over ↻</button>
+                <audio id="songAudio" preload="none">
+                    <source src="song.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============ DEVELOPER SETTINGS ============
+        const SKIP_TIMER = false; // Set to true to skip countdown timer for testing
+
+        // Global function to show sections with fade animation
+        function showSection(id) {
+            // Get all sections
+            const sections = document.querySelectorAll('.section');
+            
+            // Hide all sections with fade out
+            sections.forEach(section => {
+                if (section.classList.contains('active')) {
+                    section.classList.remove('active');
+                    section.classList.add('hidden');
+                    // Remove hidden class after animation completes
+                    setTimeout(() => {
+                        section.classList.remove('hidden');
+                    }, 500);
+                }
+            });
+
+            // Show the target section with fade in
+            setTimeout(() => {
+                const targetSection = document.getElementById(id);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                    
+                    // Initialize quiz if going to quiz section
+                    if (id === 'quiz') {
+                        startQuiz();
+                    }
+                    // Initialize memory game if going to memory section
+                    if (id === 'memory') {
+                        initMemoryGame();
+                    }
+                    // Initialize heart game if going to hearts section
+                    if (id === 'hearts') {
+                        startHeartGame();
+                    }
+                    // Initialize final screen if going to final section
+                    if (id === 'final') {
+                        startTypingEffect();
+                        createFloatingHearts();
+                    }
+                }
+            }, 500);
+        }
+
+        // ============ COUNTDOWN LOGIC ============
+        let countdownInterval;
+        let countdownFinished = false;
+
+        function updateCountdown() {
+            // Set party time to March 4, 2026 at 12:00 AM IST
+            const partyTime = new Date('2026-03-04T00:00:00+05:30'); // IST is UTC+5:30
+
+            const now = new Date().getTime();
+            const distance = partyTime.getTime() - now;
+
+            if (distance < 0) {
+                // Countdown finished
+                if (!countdownFinished) {
+                    countdownFinished = true;
+                    showCountdownComplete();
+                    clearInterval(countdownInterval);
+                }
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        function showCountdownComplete() {
+            const container = document.getElementById('countdownContainer');
+            container.innerHTML = '<button class="begin-btn" onclick="beginClicked();">LEZGOOOOOOOOO</button>';
+        }
+
+        function beginClicked() {
+            // Play music
+            const audio = document.getElementById('songAudio');
+            audio.play().catch(err => console.log('Audio play failed:', err));
+            // Show quiz section
+            showSection('quiz');
+        }
+
+        // Update countdown on load and every second
+        updateCountdown();
+        
+        // Skip timer if SKIP_TIMER is true (for testing)
+        if (SKIP_TIMER) {
+            countdownFinished = true;
+            showCountdownComplete();
+        } else {
+            countdownInterval = setInterval(updateCountdown, 1000);
+        }
+
+        // ============ QUIZ LOGIC ============
+        const quizQuestions = [
+            {
+                question: "",
+                options: ["Blue", "Pink", "Green"],
+                correct: 1,
+                correctResponse: "Yes! You know me so well! 💕",
+                incorrectResponse: "Oops! Not quite, but I love your enthusiasm! 😊"
+            },
+            {
+                question: "What's my favorite food?",
+                options: ["Pizza", "Sushi", "Pasta"],
+                correct: 2,
+                correctResponse: "Absolutely! You're amazing! 🍝💕",
+                incorrectResponse: "Not this time, but good try! 🎯"
+            },
+            {
+                question: "What's my favorite hobby?",
+                options: ["Reading", "Gaming", "Painting"],
+                correct: 0,
+                correctResponse: "That's right! You really know me! 📖✨",
+                incorrectResponse: "Close, but not quite! Keep trying! 💪"
+            },
+            {
+                question: "What's my dream vacation?",
+                options: ["Mountain Adventure", "Beach Paradise", "City Exploration"],
+                correct: 1,
+                correctResponse: "Perfect! We should go together! 🏖️💕",
+                incorrectResponse: "Nice guess! But not this time! 🌍"
+            },
+            {
+                question: "What's my love language?",
+                options: ["Quality Time", "Acts of Service", "Words of Affirmation"],
+                correct: 0,
+                correctResponse: "Exactly! I love spending time with you! 💕",
+                incorrectResponse: "Not quite, but you're sweet for trying! 😄"
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        let quizCorrect = 0;
+
+        // ============ CAKE BUILDER GAME ============
+        let cakeLayers = 0;
+        const maxLayers = 5;
+
+        function startQuiz() {
+            // Called when entering the cake builder section
+            cakeLayers = 0;
+            document.getElementById('cakeStack').innerHTML = '';
+            document.getElementById('layerCount').textContent = 'Layers: 0/5';
+            document.getElementById('cakeBuilderMessage').innerHTML = '';
+        }
+
+        // ============ SIMON SAYS GAME ============
+        let simonSequence = [];
+        let playerSequence = [];
+        let simonLevel = 1;
+        let simonGameActive = false;
+        const simonColors = ['red', 'blue', 'yellow', 'green'];
+
+        function startQuiz() {
+            // Initialize Simon Says game
+            simonSequence = [];
+            playerSequence = [];
+            simonLevel = 1;
+            simonGameActive = true;
+            document.getElementById('simonLevel').textContent = simonLevel;
+            document.getElementById('simonMessage').textContent = 'Watch the sequence!';
+            
+            // Disable buttons initially
+            enableSimonButtons(false);
+            
+            // Start the game
+            setTimeout(() => playSimonSequence(), 1000);
+        }
+
+        function playSimonSequence() {
+            playerSequence = [];
+            simonSequence.push(simonColors[Math.floor(Math.random() * 4)]);
+            
+            enableSimonButtons(false);
+            document.getElementById('simonMessage').textContent = 'Watch carefully...';
+            
+            // Play sequence
+            simonSequence.forEach((color, index) => {
+                setTimeout(() => {
+                    flashButton(color);
+                }, (index + 1) * 600);
+            });
+            
+            // Enable player input after sequence finishes
+            setTimeout(() => {
+                enableSimonButtons(true);
+                document.getElementById('simonMessage').textContent = 'Your turn! Repeat the sequence';
+            }, (simonSequence.length + 1) * 600);
+        }
+
+        function flashButton(color) {
+            const btn = document.getElementById('simon' + color.charAt(0).toUpperCase() + color.slice(1));
+            btn.classList.add('active');
+            
+            setTimeout(() => {
+                btn.classList.remove('active');
+            }, 300);
+        }
+
+        function pressSimonButton(color) {
+            if (!simonGameActive) return;
+            
+            flashButton(color);
+            playerSequence.push(color);
+            
+            // Check if player's move is correct
+            const currentIndex = playerSequence.length - 1;
+            if (playerSequence[currentIndex] !== simonSequence[currentIndex]) {
+                // Wrong!
+                document.getElementById('simonMessage').textContent = '❌ Wrong! Game Over. Level: ' + simonLevel;
+                simonGameActive = false;
+                enableSimonButtons(false);
+                
+                setTimeout(() => {
+                    document.getElementById('simonMessage').innerHTML = `
+                        <div>
+                            <p>You reached Level ${simonLevel}!</p>
+                            <button class="btn" onclick="showSection('memory')" style="margin-top: 15px;">Next ❤️</button>
+                        </div>
+                    `;
+                }, 1000);
+                return;
+            }
+            
+            // Check if player completed this round
+            if (playerSequence.length === simonSequence.length) {
+                document.getElementById('simonMessage').textContent = '✅ Correct! Next level...';
+                enableSimonButtons(false);
+                simonLevel++;
+                document.getElementById('simonLevel').textContent = simonLevel;
+                
+                setTimeout(() => playSimonSequence(), 1500);
+            }
+        }
+
+        function enableSimonButtons(enabled) {
+            simonColors.forEach(color => {
+                const btn = document.getElementById('simon' + color.charAt(0).toUpperCase() + color.slice(1));
+                btn.style.pointerEvents = enabled ? 'auto' : 'none';
+                btn.style.opacity = enabled ? '1' : '0.7';
+            });
+        }
+
+        // ============ MEMORY MATCH LOGIC ============
+        const emojis = ['🌹', '💌', '💕', '💝', '✨', '🎀', '💖', '🌸'];
+        let memoryCards = [];
+        let firstCard = null;
+        let secondCard = null;
+        let matchedPairs = 0;
+        let isChecking = false;
+
+        function initMemoryGame() {
+            memoryCards = [];
+            firstCard = null;
+            secondCard = null;
+            matchedPairs = 0;
+            
+            // Create pairs
+            const pairs = [...emojis, ...emojis];
+            // Shuffle
+            for (let i = pairs.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+            }
+
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+
+            pairs.forEach((emoji, index) => {
+                const card = document.createElement('button');
+                card.className = 'memory-card';
+                card.setAttribute('data-index', index);
+                card.setAttribute('data-emoji', emoji);
+                card.textContent = '?';
+                card.onclick = () => flipMemoryCard(card);
+                grid.appendChild(card);
+            });
+        }
+
+        function flipMemoryCard(card) {
+            if (isChecking || card.classList.contains('flipped') || card.classList.contains('matched')) {
+                return;
+            }
+
+            card.classList.add('flipped');
+            const emoji = card.getAttribute('data-emoji');
+            card.textContent = emoji;
+
+            if (!firstCard) {
+                firstCard = card;
+            } else {
+                secondCard = card;
+                isChecking = true;
+                
+                if (firstCard.getAttribute('data-emoji') === secondCard.getAttribute('data-emoji')) {
+                    // Match found
+                    firstCard.classList.add('matched');
+                    secondCard.classList.add('matched');
+                    matchedPairs++;
+                    document.getElementById('memoryScore').textContent = matchedPairs;
+                    
+                    if (matchedPairs === emojis.length) {
+                        setTimeout(() => {
+                            showSection('hearts');
+                        }, 1000);
+                    }
+                    
+                    firstCard = null;
+                    secondCard = null;
+                    isChecking = false;
+                } else {
+                    // No match
+                    setTimeout(() => {
+                        firstCard.classList.remove('flipped');
+                        firstCard.textContent = '?';
+                        secondCard.classList.remove('flipped');
+                        secondCard.textContent = '?';
+                        firstCard = null;
+                        secondCard = null;
+                        isChecking = false;
+                    }, 800);
+                }
+            }
+        }
+
+        // ============ HEART CLICKER LOGIC ============
+        let heartCount = 0;
+        let heartsNeeded = 22;
+        let gameActive = true;
+        let heartSpawner = null;
+
+        function startHeartGame() {
+            heartCount = 0;
+            gameActive = true;
+            heartsNeeded = 22;
+            document.getElementById('heartCount').textContent = `0/${heartsNeeded}`;
+            
+            const container = document.getElementById('heartGameContainer');
+            container.innerHTML = `<div class="hearts-counter">🎁 <span id="heartCount">0</span>/${heartsNeeded}</div>`;
+            
+            // Start spawning gifts
+            spawnHearts();
+        }
+
+        function spawnHearts() {
+            heartSpawner = setInterval(() => {
+                if (!gameActive) {
+                    clearInterval(heartSpawner);
+                    return;
+                }
+                
+                createFallingHeart();
+            }, 300); // Spawn a gift every 300ms
+        }
+
+        function createFallingHeart() {
+            const container = document.getElementById('heartGameContainer');
+            const heart = document.createElement('div');
+            heart.className = 'falling-heart';
+            heart.style.fontSize = '3em';
+            heart.style.display = 'flex';
+            heart.style.alignItems = 'center';
+            heart.style.justifyContent = 'center';
+            heart.innerHTML = '🎁';
+            
+            // Random horizontal position
+            const randomX = Math.random() * (container.clientWidth - 50);
+            heart.style.left = randomX + 'px';
+            heart.style.top = '-50px';
+            
+            // Random fall speed (4-7 seconds)
+            const fallDuration = 4 + Math.random() * 3;
+            heart.style.animationDuration = fallDuration + 's';
+            
+            // Click handler
+            heart.onclick = (e) => {
+                e.stopPropagation();
+                collectHeart(heart);
+            };
+            
+            container.appendChild(heart);
+            
+            // Remove falling gift after it falls off screen
+            setTimeout(() => {
+                if (heart.parentElement) {
+                    heart.remove();
+                }
+            }, fallDuration * 1000);
+        }
+
+        function collectHeart(heartElement) {
+            if (!gameActive) return;
+            
+            heartCount++;
+            document.getElementById('heartCount').textContent = heartCount;
+            
+            // Pop animation
+            heartElement.classList.add('heart-collected');
+            setTimeout(() => {
+                heartElement.remove();
+            }, 400);
+            
+            // Check if game is complete
+            if (heartCount >= heartsNeeded) {
+                completeHeartGame();
+            }
+        }
+
+        function completeHeartGame() {
+            gameActive = false;
+            clearInterval(heartSpawner);
+            
+            // Remove all remaining cakes
+            document.querySelectorAll('.falling-heart').forEach(heart => heart.remove());
+            
+            const container = document.getElementById('heartGameContainer');
+            container.innerHTML = `
+                <div class="game-complete-message">
+                    <h3> You caught all the gifts!</h3>
+                    <p>All ${heartsNeeded} gifts collected! Time for the final celebration! 🎉</p>
+                    <button class="btn" onclick="showSection('final')">Final Surprise 💝</button>
+                </div>
+            `;
+        }
+
+        // ============ FINAL MESSAGE LOGIC ============
+        const finalMessageText = `You've been a very wonderful part of my life ever since we met. Time goes so fast when we are together, almost as fast as Lightning, cuz you McQueen ;)  I'm very grateful to have you, thank you for being the beautiful person you are. I hope you have a greattt day and year ahead. Happy Birthday Sanjana!   🎂💕`;
+        
+        let isTyping = false;
+        let musicPlaying = false;
+
+        function startTypingEffect() {
+            const messageEl = document.getElementById('finalMessage');
+            messageEl.textContent = '';
+            isTyping = true;
+            let index = 0;
+
+            function typeCharacter() {
+                if (index < finalMessageText.length && isTyping) {
+                    messageEl.textContent += finalMessageText[index];
+                    index++;
+                    setTimeout(typeCharacter, 30); // Speed of typing
+                } else {
+                    isTyping = false;
+                    messageEl.classList.remove('typewriter');
+                }
+            }
+
+            typeCharacter();
+        }
+
+        function createFloatingHearts() {
+            const heartEmojis = ['❤️', '💕', '💖', '💗', '💝'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = window.innerHeight + 'px';
+                document.body.appendChild(heart);
+
+                setTimeout(() => heart.remove(), 6000);
+            }, 800);
+        }
+
+        function toggleMusic() {
+            const audio = document.getElementById('songAudio');
+            const btn = document.getElementById('musicBtn');
+
+            if (musicPlaying) {
+                audio.pause();
+                btn.classList.remove('playing');
+                btn.textContent = '🎵 Play Our Song';
+                musicPlaying = false;
+            } else {
+                // Try to play - note: audio source needs to be set
+                audio.play().catch(err => {
+                    alert('Please add an audio file to the src attribute in the audio element');
+                    console.log('Audio error:', err);
+                });
+                btn.classList.add('playing');
+                btn.textContent = '⏸️ Pause Our Song';
+                musicPlaying = true;
+            }
+        }
+    </script>
+</body>
+</html>
+
